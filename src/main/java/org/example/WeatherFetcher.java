@@ -25,12 +25,23 @@ public class WeatherFetcher {
     }
 
     public WeatherInfo[] getWeatherFromCity() throws Exception {
+
+        // Auf https://openweathermap.org einen API Schlüssel besorgen
+        // und unter den Environment Variablen eintragen
+        String apiKey = System.getenv("WEATHER_API_KEY");
+        if(apiKey == null) {
+            throw new Exception("API Key wurde nicht gefunden! Bitte WEATHER_API_KEY als Umgebungsvariable setzen");
+        }
+
         System.out.println("Wähle eine Stadt in der die Temperatur angezeigt werden soll");
 
         Scanner myScan = new Scanner(System.in);
         String city = myScan.next();
 
-        String uri = "https://api.openweathermap.org/data/2.5/forecast?q=" + city + "&mode=xml&appid=38f7552c66f393efa71720c67445435c&units=metric";
+        String uri = "https://api.openweathermap.org/data/2.5/forecast?q="
+                + city
+                + "&mode=xml&appid=" + apiKey
+                + "&units=metric";
 
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         DocumentBuilder docBuilder = factory.newDocumentBuilder();
